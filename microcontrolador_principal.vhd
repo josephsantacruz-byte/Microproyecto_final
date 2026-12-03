@@ -123,4 +123,49 @@ begin
             habilitar_escritura => escribir_registro,
             selector_reg_a      => selector_reg_a,
             selector_reg_b      => selector_reg_b,
-            dato_escritura
+            dato_escritura      => dato_para_registro,
+            salida_reg_a        => dato_reg_a,
+            salida_reg_b        => dato_reg_b
+        );
+
+    instancia_alu : entity work.unidad_aritmetica_logica
+        port map (
+            operando_a         => dato_reg_a,
+            operando_b         => dato_reg_b,
+            selector_operacion => operacion_alu,
+            resultado          => resultado_alu,
+            bandera_cero       => bandera_cero
+        );
+
+    instancia_memoria_datos : entity work.memoria_datos
+        port map (
+            reloj               => reloj,
+            habilitar_escritura => hab_escritura_ram,
+            direccion           => dir_datos,
+            dato_entrada        => dato_reg_a,
+            dato_salida         => dato_ram
+        );
+
+    instancia_control_tiempo_salidas : entity work.control_tiempo_salidas
+        generic map (
+            ciclos_cinco_segundos => ciclos_cinco_segundos
+        )
+        port map (
+            reloj              => reloj,
+            reinicio_n         => reinicio_n,
+            interruptor_modo   => interruptor_modo,
+            interruptor_luz    => interruptor_luz,
+            interruptor_vent   => interruptor_vent,
+            escribir_salida    => hab_salida_io,
+            dato_desde_cpu     => dato_reg_a,
+            estado_entrada_out => dato_entrada_control,
+            salida_luz         => salida_luz,
+            salida_vent        => salida_vent
+        );
+
+    -- Senales de apoyo para observacion y pruebas
+    depuracion_pc   <= dir_programa;
+    depuracion_ir   <= instruccion_actual;
+    depuracion_cero <= bandera_cero;
+
+end estructural;
