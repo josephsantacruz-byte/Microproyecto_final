@@ -13,10 +13,7 @@ entity microcontrolador_principal is
         interruptor_luz    : in  std_logic; -- control manual de iluminacion
         interruptor_vent   : in  std_logic; -- control manual de ventilacion
         salida_luz         : out std_logic; -- senal hacia actuador de iluminacion
-        salida_vent        : out std_logic; -- senal hacia actuador de ventilacion
-        depuracion_pc      : out std_logic_vector(7 downto 0);
-        depuracion_ir      : out std_logic_vector(7 downto 0);
-        depuracion_cero    : out std_logic
+        salida_vent        : out std_logic  -- senal hacia actuador de ventilacion
     );
 end microcontrolador_principal;
 
@@ -162,10 +159,5 @@ begin
             salida_luz         => salida_luz,
             salida_vent        => salida_vent
         );
-
-    -- Senales de apoyo para observacion y pruebas
-    depuracion_pc   <= dir_programa;
-    depuracion_ir   <= instruccion_actual;
-    depuracion_cero <= bandera_cero;
 
 end estructural;
