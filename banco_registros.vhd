@@ -26,9 +26,9 @@ begin
         if reinicio_n = '0' then
             -- Valores iniciales base al reiniciar el sistema
             registros(0) <= x"00";
-            registros(1) <= x"00";
-            registros(2) <= x"00";
-            registros(3) <= x"00";
+            registros(1) <= x"0E"; -- direccion de lectura de estado/entradas
+            registros(2) <= x"0F"; -- direccion de escritura de luz y ventilador
+            registros(3) <= x"00"; -- direccion de salto al inicio del ciclo
         elsif rising_edge(reloj) then
             if habilitar_escritura = '1' then
                 registros(to_integer(unsigned(selector_reg_a))) <= dato_escritura;
